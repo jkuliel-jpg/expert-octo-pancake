@@ -1,0 +1,176 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); direction: rtl; }
+.page { max-width: 680px; padding: 1.5rem 1rem; }
+.header { text-align: center; border-bottom: 1px solid var(--color-border-tertiary); padding-bottom: 1rem; margin-bottom: 1.5rem; }
+.header h2 { font-size: 18px; font-weight: 500; color: var(--color-text-primary); }
+.header p { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
+.info-box { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: 14px; color: var(--color-text-primary); line-height: 2; }
+.info-box strong { font-weight: 500; }
+.rules { margin-bottom: 1.5rem; }
+.rules h3 { font-size: 15px; font-weight: 500; margin-bottom: 0.75rem; color: var(--color-text-primary); }
+.rules ol { padding-right: 1.25rem; font-size: 13px; color: var(--color-text-secondary); line-height: 2; }
+.section-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 0.75rem; border-top: 1px solid var(--color-border-tertiary); padding-top: 1rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 13px; color: var(--color-text-secondary); }
+.form-group input { padding: 8px 10px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); font-size: 14px; background: var(--color-background-primary); color: var(--color-text-primary); font-family: var(--font-sans); }
+.checkbox-row { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: var(--color-text-primary); margin-bottom: 1rem; line-height: 1.6; cursor: pointer; }
+.checkbox-row input[type=checkbox] { margin-top: 3px; width: 16px; height: 16px; flex-shrink: 0; }
+.sig-label { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 6px; }
+.sig-wrap { border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-primary); overflow: hidden; position: relative; }
+canvas { display: block; cursor: crosshair; touch-action: none; background: #fff; }
+.sig-clear { position: absolute; top: 8px; left: 8px; font-size: 12px; color: var(--color-text-secondary); background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.btn-submit { width: 100%; margin-top: 1.5rem; padding: 12px; background: var(--color-background-info); color: var(--color-text-info); border: 0.5px solid var(--color-border-info); border-radius: var(--border-radius-md); font-size: 15px; font-weight: 500; cursor: pointer; font-family: var(--font-sans); }
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+.status { margin-top: 1rem; padding: 12px; border-radius: var(--border-radius-md); font-size: 14px; text-align: center; display: none; }
+.status.sending { background: var(--color-background-secondary); color: var(--color-text-secondary); display: block; }
+.status.success { background: var(--color-background-success); color: var(--color-text-success); display: block; }
+.status.error { background: var(--color-background-danger); color: var(--color-text-danger); display: block; }
+</style>
+
+<div class="page">
+  <div class="header">
+    <h2>"תורני מדעי מוריה" – כרמיאל</h2>
+    <p>הודעה להורים ואישור השתתפות בטיול</p>
+  </div>
+
+  <div class="info-box">
+    <strong>יום הטיול:</strong> יום חמישי, יט סיון תשפ"ו – 4.6.2026<br>
+    <strong>שעת יציאה:</strong> 08:30 &nbsp;|&nbsp; <strong>שעת חזרה משוערת:</strong> 15:30<br>
+    <strong>מסלול:</strong> נחל עין שוקק, פארק לאומי חומה ומגדל<br>
+    <strong>ציוד נדרש:</strong> כובע, 2 ליטר מים, נעליים סגורות, בגדים ונעלים להחלפה, מגבת, 2 ארוחות מלאות
+  </div>
+
+  <div class="rules">
+    <h3>הוראות בטיחון ונהלים</h3>
+    <ol>
+      <li>חובה לחבוש כובע, נעליים סגורות ונעולות</li>
+      <li>חובה לצייד בכמות מים מתאימה ולא לשתות ממקורות לא מזוהים</li>
+      <li>אין לעזוב את הקבוצה בלי אישור מורה מלווה</li>
+      <li>חל איסור על עקיפה, על סטייה מהשביל ועל קיצור דרך</li>
+      <li>יש להימנע מדרדור אבנים ולהיזהר מפני אבנים מידרדרות ומהליכה על שפת מצוקים</li>
+      <li>יש לנהוג במשנה זהירות במקומות שיש בהם סכנה</li>
+      <li>אין לעמוד בזמן הנסיעה ואסור להוציא ידיים החוצה</li>
+      <li>רצוי להימנע מהליכה בכבישים. יש לחצות כביש רק במעבר חציה</li>
+    </ol>
+  </div>
+
+  <p class="section-title">אישור השתתפות – יש למלא ולהחזיר</p>
+
+  <div class="form-grid">
+    <div class="form-group">
+      <label>שם התלמיד/ה</label>
+      <input type="text" id="student" placeholder="שם מלא" />
+    </div>
+    <div class="form-group">
+      <label>כיתה</label>
+      <input type="text" id="class" placeholder="לדוגמה: ז'1" />
+    </div>
+    <div class="form-group">
+      <label>שם ההורה</label>
+      <input type="text" id="parent" placeholder="שם מלא" />
+    </div>
+    <div class="form-group">
+      <label>שם המורה</label>
+      <input type="text" id="teacher" placeholder="שם מלא" />
+    </div>
+  </div>
+
+  <label class="checkbox-row">
+    <input type="checkbox" id="confirm" />
+    אני מאשר/ת קבלת ההודעה על מסלול הטיול ביום חמישי 4.6.2026 ועל הוראות הבטיחון והנהלים. ברורים לי ולבני/בתי כללי ההתנהגות בטיול.
+  </label>
+
+  <label class="checkbox-row">
+    <input type="checkbox" id="medical" />
+    יש לבני/בתי מגבלות בריאותיות המגבילות או המונעות השתתפות בטיול – מצורף אישור רפואי
+  </label>
+
+  <div class="sig-label">חתימת האב / האם</div>
+  <div class="sig-wrap">
+    <canvas id="sigCanvas" width="620" height="150"></canvas>
+    <button class="sig-clear" onclick="clearSig()">נקה</button>
+  </div>
+
+  <button class="btn-submit" id="submitBtn" onclick="submitForm()">שלח אישור לגוגל שיטס</button>
+  <div class="status" id="status"></div>
+</div>
+
+<script>
+const SHEETS_URL = 'https://script.google.com/macros/s/AKfycbwFd2yY7435hgzLC_EEMGvlAvQLzkDoe-N2u-DoecHDL4pPN5X42NlHNLFuBPnhz2l1/exec';
+
+const canvas = document.getElementById('sigCanvas');
+const ctx = canvas.getContext('2d');
+let drawing = false;
+let hasSig = false;
+
+ctx.strokeStyle = '#1a1a1a';
+ctx.lineWidth = 2;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+
+function getPos(e) {
+  const r = canvas.getBoundingClientRect();
+  const src = e.touches ? e.touches[0] : e;
+  return { x: (src.clientX - r.left) * (canvas.width / r.width), y: (src.clientY - r.top) * (canvas.height / r.height) };
+}
+
+canvas.addEventListener('mousedown', e => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+canvas.addEventListener('mousemove', e => { if (!drawing) return; hasSig = true; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+canvas.addEventListener('mouseup', () => drawing = false);
+canvas.addEventListener('mouseleave', () => drawing = false);
+canvas.addEventListener('touchstart', e => { e.preventDefault(); drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!drawing) return; hasSig = true; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+canvas.addEventListener('touchend', () => drawing = false);
+
+function clearSig() { ctx.clearRect(0, 0, canvas.width, canvas.height); hasSig = false; }
+
+function setStatus(type, msg) {
+  const el = document.getElementById('status');
+  el.className = 'status ' + type;
+  el.textContent = msg;
+}
+
+async function submitForm() {
+  const student = document.getElementById('student').value.trim();
+  const cls = document.getElementById('class').value.trim();
+  const parent = document.getElementById('parent').value.trim();
+  const teacher = document.getElementById('teacher').value.trim();
+  const confirm = document.getElementById('confirm').checked;
+
+  if (!student || !parent) { alert('נא למלא שם תלמיד ושם הורה'); return; }
+  if (!confirm) { alert('נא לאשר קבלת ההודעה'); return; }
+  if (!hasSig) { alert('נא לחתום במשטח החתימה'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  setStatus('sending', 'שולח נתונים לגוגל שיטס...');
+
+  const signatureBase64 = canvas.toDataURL('image/png');
+
+  const payload = {
+    student,
+    class: cls,
+    parent,
+    teacher,
+    medical: document.getElementById('medical').checked,
+    signature: signatureBase64
+  };
+
+  try {
+    await fetch(SHEETS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    setStatus('success', '✓ האישור נשלח בהצלחה לגוגל שיטס!');
+    btn.style.display = 'none';
+  } catch (err) {
+    setStatus('error', 'שגיאה בשליחה – נסה שוב');
+    btn.disabled = false;
+  }
+}
+</script>
